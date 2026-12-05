@@ -1,0 +1,29 @@
+name: release
+
+# Push a tag such as v1.2.0 and this publishes the release with all four
+# scripts attached. The installers download them from releases/latest, so a
+# release missing one breaks every new install.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the release with the scripts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        # A release you already made by hand (with your own notes) just gets the files
+        run: |
+          files="install.sh php-switch.sh install.ps1 switch-php.ps1"
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" $files --clobber
+          else
+            gh release create "$TAG" $files --title "$TAG" --generate-notes --verify-tag
+          fi
