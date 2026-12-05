@@ -1,6 +1,8 @@
-# php-switch: switch PHP versions on Windows
+# php-switch: switch PHP versions on Windows, Linux and macOS
 
-Download, switch between and remove PHP versions on Windows with one PowerShell command. It works with the PHP folders you already have (Laragon, `C:\php`, `D:\php`, ...) and can switch just the current terminal or change your default.
+Download, switch between and remove PHP versions with one command. On Windows it works with the PHP folders you already have (Laragon, `C:\php`, `D:\php`, ...); on Linux and macOS it works with PHP from Homebrew, apt or dnf. It can switch just the current terminal or change your default.
+
+This page covers Windows (PowerShell). **On Linux or macOS, see [Linux and macOS](#linux-and-macos).**
 
 - `install-php 8.4` downloads the newest PHP 8.4 from windows.php.net, checks it and sets up `php.ini`
 - `switch-php 8.4` switches this terminal; add `-Persist` to make it your default
@@ -160,6 +162,60 @@ Uninstall-PhpSwitch -RestorePath    # remove it and put your PATH back as it was
 ```
 
 Uninstalling removes the profile lines, the `PHP_BASE_PATH` setting and the script. It doesn't touch your PHP versions. PATH backups stay in `~\.php-switch\backups` in case you need them.
+
+## Linux and macOS
+
+`php-switch.sh` brings the same commands to bash and zsh. PHP itself comes from your package manager, since php.net publishes no ready-made Linux or macOS builds.
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.sh | sh
+```
+
+The installer saves `php-switch.sh` to `~/.php-switch`, adds a few lines to `~/.zshrc` and/or `~/.bashrc` (`~/.bash_profile` on macOS), and lists the PHP versions it finds. It doesn't need sudo, and running it again updates php-switch. To read it first, clone this repo and run `sh install.sh`.
+
+```text
+$ switch-php
+Installed PHP versions:
+   1) 8.4.1      /opt/homebrew/opt/php/bin/php
+   2) 8.3.14     /opt/homebrew/opt/php@8.3/bin/php   (this terminal, default)
+Choose (1-2, Enter = cancel): 1
+PHP 8.4.1 is now active in this terminal
+```
+
+| Command | What it does |
+| --- | --- |
+| `switch-php` | Pick a version from a list |
+| `switch-php 8.3` | Use the newest installed 8.3.x in this terminal |
+| `switch-php 8.3 -p` | Same, **and** make it the default for new terminals |
+| `switch-php -l` | Show installed versions, and which one this terminal and new terminals use |
+| `switch-php <Tab>` | Complete installed versions |
+| `install-php 8.4` | Install PHP 8.4 with your package manager (`-u` to use it, `-p` to make it the default) |
+| `install-php -l` | Show what you can install |
+| `remove-php 8.1` | Uninstall a version (asks first; `-y` skips that, `-f` allows removing the default) |
+| `php-switch update` | Get the latest php-switch |
+| `php-switch uninstall` | Remove php-switch (your PHP versions stay) |
+
+Long options work too (`--persist`, `--list`, ...), and so do the Windows spellings `-Persist` and `-List`.
+
+**Where it finds PHP:** Homebrew (`php`, `php@8.3`, from homebrew/core or [shivammathur/php](https://github.com/shivammathur/homebrew-php)), Ubuntu/Debian (`/usr/bin/php8.3`), Remi on Fedora/RHEL, Alpine (`/usr/bin/php83`) and the system's `/usr/bin/php`. Each version is linked into `~/.php-switch/versions/<x.y>/bin`, so they all switch the same way. To add a PHP you built yourself, put it (or a link to it) at `~/.php-switch/versions/<any name>/bin/php`.
+
+**What `install-php` and `remove-php` run:**
+
+| | Install | Remove |
+| --- | --- | --- |
+| macOS, Homebrew | `brew install shivammathur/php/php@8.4` | `brew uninstall php@8.4` |
+| Ubuntu, Debian | `sudo apt-get install php8.4-cli` plus curl, gd, intl, mbstring, mysql, sqlite3, xml and zip | `sudo apt-get remove` on the installed `php8.4*` packages |
+| Fedora, RHEL (Remi) | `sudo dnf install php84-php-cli` plus the same extensions | `sudo dnf remove 'php84-*'` |
+
+Package managers carry one release per branch, so `install-php 8.3.10` installs the newest 8.3. Ubuntu and Debian ship one PHP version; for others add [ondrej/php](https://launchpad.net/~ondrej/+archive/ubuntu/php) (Ubuntu: `sudo add-apt-repository ppa:ondrej/php`) or [packages.sury.org](https://packages.sury.org/php/) (Debian). Fedora and RHEL need the [Remi repository](https://rpms.remirepo.net/). On other distros, install PHP yourself; `switch-php` still finds it in `/usr/bin`.
+
+**How `-p` works:** it points `~/.php-switch/current` at the chosen version, and the installer's lines put `~/.php-switch/current/bin` first on PATH. New terminals use it right away, and so do open terminals where you haven't run `switch-php`. Unlike Windows, nothing is written to the registry or your PATH settings, so there's nothing to restore; uninstalling removes the lines from your shell files.
+
+**Good to know:**
+
+- bash and zsh only. fish isn't supported.
+- Web servers (php-fpm, Apache, Valet, Herd) don't use your terminal's PATH. Switch them with their own tools, for example `brew services` or `valet use`.
+- Each version keeps its own `php.ini` where the package manager put it; `php --ini` shows where.
 
 ## Troubleshooting
 

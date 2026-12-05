@@ -53,7 +53,8 @@ function Install-PhpSwitch {
     Write-Host 'Switch between PHP versions on Windows from PowerShell.'
 
     if ($env:OS -ne 'Windows_NT') {
-        Write-Host 'php-switch only works on Windows.' -ForegroundColor Red
+        Write-Host 'This installer is for Windows. On Linux and macOS, run:' -ForegroundColor Red
+        Write-Host '  curl -fsSL https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.sh | sh'
         return $false
     }
 
