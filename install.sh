@@ -2,7 +2,7 @@
 # php-switch installer for Linux and macOS
 # https://github.com/samiulislamsharan/php-switch
 #
-#   curl -fsSL https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.sh | sh
+#   curl -fsSL https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.sh | sh
 #
 # 1. Saves php-switch.sh to ~/.php-switch
 # 2. Adds a few lines to ~/.zshrc and/or ~/.bashrc (~/.bash_profile on macOS)
@@ -12,7 +12,7 @@
 
 set -u
 
-repo='https://raw.githubusercontent.com/samiulislamsharan/php-switch/main'
+repo='https://github.com/samiulislamsharan/php-switch/releases/latest/download'
 home_dir="${PHP_SWITCH_HOME:-$HOME/.php-switch}"
 script="$home_dir/php-switch.sh"
 

@@ -18,7 +18,7 @@
 # ===========================================================================
 
 $Global:PhpSwitchHome      = Join-Path $HOME '.php-switch'
-$Global:PhpSwitchSourceUrl = 'https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/switch-php.ps1'
+$Global:PhpSwitchSourceUrl = 'https://github.com/samiulislamsharan/php-switch/releases/latest/download/switch-php.ps1'
 
 # Official PHP for Windows builds
 $Global:PhpSwitchDownloadBase = 'https://downloads.php.net/~windows/releases'

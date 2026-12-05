@@ -3,10 +3,10 @@
     https://github.com/samiulislamsharan/php-switch
 
     Install or update (paste into PowerShell):
-        irm https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.ps1 | iex
+        irm https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.ps1 | iex
 
     With options:
-        & ([scriptblock]::Create((irm https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.ps1))) -BasePath 'C:\laragon\bin\php' -Yes
+        & ([scriptblock]::Create((irm https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.ps1))) -BasePath 'C:\laragon\bin\php' -Yes
 
     What it does:
         1. Saves switch-php.ps1 to ~\.php-switch
@@ -26,7 +26,7 @@ param(
 function Install-PhpSwitch {
     param([string]$BasePath, [switch]$Yes)
 
-    $sourceUrl  = 'https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/switch-php.ps1'
+    $sourceUrl  = 'https://github.com/samiulislamsharan/php-switch/releases/latest/download/switch-php.ps1'
     $installDir = Join-Path $HOME '.php-switch'
     $scriptPath = Join-Path $installDir 'switch-php.ps1'
 
@@ -54,7 +54,7 @@ function Install-PhpSwitch {
 
     if ($env:OS -ne 'Windows_NT') {
         Write-Host 'This installer is for Windows. On Linux and macOS, run:' -ForegroundColor Red
-        Write-Host '  curl -fsSL https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.sh | sh'
+        Write-Host '  curl -fsSL https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.sh | sh'
         return $false
     }
 

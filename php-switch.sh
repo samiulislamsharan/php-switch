@@ -20,7 +20,7 @@
 # ===========================================================================
 
 PHP_SWITCH_HOME="${PHP_SWITCH_HOME:-$HOME/.php-switch}"
-PHP_SWITCH_REPO='https://raw.githubusercontent.com/samiulislamsharan/php-switch/main'
+PHP_SWITCH_REPO='https://github.com/samiulislamsharan/php-switch/releases/latest/download'
 
 # Every function starts with `emulate -L sh` under zsh, so the same code runs
 # in bash and zsh (word splitting, no "no matches found" errors on globs).

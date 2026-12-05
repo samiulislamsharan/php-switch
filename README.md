@@ -28,7 +28,7 @@ PHP 8.4.1 is now active in this terminal
 Paste this into PowerShell (Windows PowerShell 5.1 or PowerShell 7):
 
 ```powershell
-irm https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.ps1 | iex
+irm https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.ps1 | iex
 ```
 
 The installer:
@@ -46,7 +46,7 @@ It doesn't need admin, and **running it again updates switch-php** without touch
 Pass options by running the installer as a script block:
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.ps1))) -BasePath 'C:\laragon\bin\php' -Yes
+& ([scriptblock]::Create((irm https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.ps1))) -BasePath 'C:\laragon\bin\php' -Yes
 ```
 
 | Option | Meaning |
@@ -168,7 +168,7 @@ Uninstalling removes the profile lines, the `PHP_BASE_PATH` setting and the scri
 `php-switch.sh` brings the same commands to bash and zsh. PHP itself comes from your package manager, since php.net publishes no ready-made Linux or macOS builds.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/samiulislamsharan/php-switch/main/install.sh | sh
+curl -fsSL https://github.com/samiulislamsharan/php-switch/releases/latest/download/install.sh | sh
 ```
 
 The installer saves `php-switch.sh` to `~/.php-switch`, adds a few lines to `~/.zshrc` and/or `~/.bashrc` (`~/.bash_profile` on macOS), and lists the PHP versions it finds. It doesn't need sudo, and running it again updates php-switch. To read it first, clone this repo and run `sh install.sh`.
@@ -247,7 +247,7 @@ Stop `php artisan serve`, queue workers or anything else using that PHP (check T
 Run `switch-php -List` and look at the "New terminals" line. The usual causes are a PHP on the System PATH, an editor that needs restarting, or Laragon rewriting PATH.
 
 **The installer can't download anything**
-Check that you can open `https://raw.githubusercontent.com` in a browser. Behind a company proxy, download the two `.ps1` files manually and use the "read the installer first" steps above.
+Check that you can open the [latest release](https://github.com/samiulislamsharan/php-switch/releases/latest) in a browser. Behind a company proxy, download `install.ps1` and `switch-php.ps1` from there manually and use the "read the installer first" steps above.
 
 **I used the old copy-paste version from the gist**
 The installer tells you if it finds the old `switch-php` function in one of your profiles. Delete it; the installed version replaces it.

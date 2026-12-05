@@ -20,3 +20,47 @@ jobs:
         run: zsh tests/php-switch.test.sh
       - name: Installer finds this machine's PHP
         run: sh install.sh
+
+  # Really installs and removes PHP with each package manager
+  package-manager:
+    name: install-php on ${{ matrix.name }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Ubuntu (apt, ondrej/php)
+            os: ubuntu-latest
+            setup: sudo add-apt-repository -y ppa:ondrej/php && sudo apt-get update
+          - name: macOS (Homebrew)
+            os: macos-latest
+            setup: 'true'
+          - name: Fedora (dnf, Remi)
+            os: ubuntu-latest
+            container: fedora:latest
+            setup: dnf install -y "https://rpms.remirepo.net/fedora/remi-release-$(rpm -E %fedora).rpm"
+    runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
+    steps:
+      - name: Install git (container)
+        if: matrix.container
+        run: dnf install -y git
+      - uses: actions/checkout@v4
+      - name: Add the PHP package source
+        run: ${{ matrix.setup }}
+      - name: install-php, switch-php, remove-php
+        run: bash tests/package-manager.test.sh 8.3
+
+  windows:
+    name: Windows (${{ matrix.shell }})
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [pwsh, powershell]
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: install.ps1, install-php, switch-php, remove-php
+        run: ./tests/windows.test.ps1
