@@ -100,7 +100,7 @@ _phps_detect() {
     done
     # Remi (Fedora, RHEL)
     for bin in /opt/remi/php*/root/usr/bin/php; do _phps_add "$bin" dnf; done
-    # php8.3 (Ubuntu/Debian, ondrej/sury) or php83 (Alpine, Remi)
+    # php8.3 (Ubuntu/Debian, packages.sury.org) or php83 (Alpine, Remi)
     if command -v dpkg >/dev/null 2>&1; then src=apt
     elif command -v apk >/dev/null 2>&1; then src=apk
     elif command -v dnf >/dev/null 2>&1; then src=dnf
@@ -313,7 +313,7 @@ _phps_available() { # $1 = package manager
 
 _phps_repo_hint() { # $1 = package manager
     case $1 in
-        apt) _phps_note "  More versions: on Ubuntu run sudo add-apt-repository ppa:ondrej/php, on Debian see https://packages.sury.org/php/" ;;
+        apt) _phps_note "  More versions: add packages.sury.org with  curl -sSL https://packages.sury.org/php/README.txt | bash" ;;
         dnf) _phps_note "  More versions: add the Remi repository, see https://rpms.remirepo.net/" ;;
     esac
 }

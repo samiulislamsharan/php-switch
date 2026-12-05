@@ -207,7 +207,7 @@ Long options work too (`--persist`, `--list`, ...), and so do the Windows spelli
 | Ubuntu, Debian | `sudo apt-get install php8.4-cli` plus curl, gd, intl, mbstring, mysql, sqlite3, xml and zip | `sudo apt-get remove` on the installed `php8.4*` packages |
 | Fedora, RHEL (Remi) | `sudo dnf install php84-php-cli` plus the same extensions | `sudo dnf remove 'php84-*'` |
 
-Package managers carry one release per branch, so `install-php 8.3.10` installs the newest 8.3. Ubuntu and Debian ship one PHP version; for others add [ondrej/php](https://launchpad.net/~ondrej/+archive/ubuntu/php) (Ubuntu: `sudo add-apt-repository ppa:ondrej/php`) or [packages.sury.org](https://packages.sury.org/php/) (Debian). Fedora and RHEL need the [Remi repository](https://rpms.remirepo.net/). On other distros, install PHP yourself; `switch-php` still finds it in `/usr/bin`.
+Package managers carry one release per branch, so `install-php 8.3.10` installs the newest 8.3. Ubuntu and Debian ship one PHP version; for others add [packages.sury.org](https://deb.sury.org/) with `curl -sSL https://packages.sury.org/php/README.txt | bash` (the old ondrej/php PPA is frozen and no longer updated). Fedora and RHEL need the [Remi repository](https://rpms.remirepo.net/). On other distros, install PHP yourself; `switch-php` still finds it in `/usr/bin`.
 
 **How `-p` works:** it points `~/.php-switch/current` at the chosen version, and the installer's lines put `~/.php-switch/current/bin` first on PATH. New terminals use it right away, and so do open terminals where you haven't run `switch-php`. Unlike Windows, nothing is written to the registry or your PATH settings, so there's nothing to restore; uninstalling removes the lines from your shell files.
 

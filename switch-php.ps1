@@ -705,7 +705,8 @@ function Test-PhpBuild {
         return $false
     }
     $php = Join-Path $PhpPath 'php.exe'
-    $output = @(& $php -v 2>$null)
+    # -c: use this build's php.ini, not the one PHPRC points to (another version's)
+    $output = @(& $php -c $PhpPath -v 2>$null)
     $exitCode = $LASTEXITCODE
     $first = $output | Select-Object -First 1
     if ($exitCode -ne 0 -or -not $first) {
