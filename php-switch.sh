@@ -362,7 +362,8 @@ install-php() {
             ;;
         esac
         branch=$(printf '%s\n' "$branches" | while IFS= read -r x; do
-            case $x in "$want" | "$want".*) printf '%s\n' "$x" ;; esac
+            # The leading ( lets bash 3.2 (macOS) parse a case inside $( )
+            case $x in ("$want" | "$want".*) printf '%s\n' "$x" ;; esac
         done | head -n 1)
         if [ -z "$branch" ]; then
             _phps_err "PHP $want isn't available from $pm. Available: $(printf '%s\n' "$branches" | tr '\n' ' ')"
